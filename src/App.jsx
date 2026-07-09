@@ -241,7 +241,7 @@ export default function App() {
         <section className="card">
           <h2>1. Kunci RSA Pembeli</h2>
           <p className="hint">
-            Dijalankan oleh <b>pembeli</b>. Simpan private key baik-baik — jangan pernah kirim ke siapa pun,
+            Dijalankan oleh <b>pembeli</b>. Simpan private key baik-baik, jangan pernah kirim ke siapa pun,
             termasuk penjual. Bagikan hanya public key ke penjual (lewat chat/off-chain).
           </p>
           {isBuyer ? (
