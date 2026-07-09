@@ -2,10 +2,10 @@ import CryptoJS from "crypto-js";
 import forge from "node-forge";
 
 /**
- * Membuat pasangan kunci RSA-2048 (dijalankan oleh PEMBELI).
- * Public key dibagikan ke penjual (di luar sistem, mis. chat),
+ * Membuat pasangan kunci RSA-2048 (dijalankan oleh PEMBELI)
+ * Public key dibagikan ke penjual (di luar sistem, mis. chat)
  * private key TIDAK PERNAH dikirim ke mana pun dan hanya dipakai
- * lokal di browser pembeli untuk dekripsi.
+ * lokal di browser pembeli untuk dekripsi
  */
 export function generateRSAKeyPair() {
   const keypair = forge.pki.rsa.generateKeyPair({ bits: 2048 });
@@ -22,11 +22,11 @@ export function generateRSAKeyPair() {
  * Hasil akhir yang disimpan on-chain adalah gabungan ciphertext + key terenkripsi + IV.
  */
 export function hybridEncrypt(plaintext, buyerPublicKeyPem) {
-  // 1. Buat kunci AES-256 acak (32 byte) dan IV (16 byte)
+  // 1 Buat kunci AES-256 acak (32 byte) dan IV (16 byte)
   const aesKey = forge.random.getBytesSync(32);
   const iv = forge.random.getBytesSync(16);
 
-  // 2. Enkripsi plaintext dengan AES-256-CBC
+  // 2 Enkripsi plaintext dengan AES-256-CBC
   const cipher = forge.cipher.createCipher("AES-CBC", aesKey);
   cipher.start({ iv });
   cipher.update(forge.util.createBuffer(plaintext, "utf8"));
@@ -43,7 +43,7 @@ export function hybridEncrypt(plaintext, buyerPublicKeyPem) {
 
   // 4. Gabungkan semua jadi satu payload JSON string (inilah yang disimpan on-chain)
   return JSON.stringify({
-    v: 1, // versi skema, buat jaga-jaga kalau nanti mau ganti algoritma
+    v: 1, // versi skema, buat jaga-jaga aja
     ciphertext: ciphertextB64,
     encryptedKey: encryptedKeyB64,
     iv: ivB64,
@@ -51,9 +51,9 @@ export function hybridEncrypt(plaintext, buyerPublicKeyPem) {
 }
 
 /**
- * Dekripsi Hibrida (dijalankan oleh PEMBELI setelah membaca encryptedCredential dari kontrak).
- * 1. Buka kunci AES memakai RSA private key pembeli.
- * 2. Pakai kunci AES itu untuk dekripsi ciphertext jadi plaintext asli.
+ * Dekripsi Hibrida, dijalankan oleh PEMBELI setelah membaca encryptedCredential dari kontrak
+ * 1. Buka kunci AES memakai RSA private key pembeli
+ * 2. Pakai kunci AES itu untuk dekripsi ciphertext jadi plaintext asli
  */
 export function hybridDecrypt(payloadJSON, buyerPrivateKeyPem) {
   const payload = JSON.parse(payloadJSON);
@@ -80,8 +80,8 @@ export function hybridDecrypt(payloadJSON, buyerPrivateKeyPem) {
 }
 
 /**
- * Utilitas benchmark sederhana untuk mengukur waktu proses enkripsi/dekripsi.
- * Berguna untuk data kuantitatif "efisiensi" di laporan (Bab 3 Hasil dan Pembahasan).
+ * Utilitas benchmark sederhana untuk mengukur waktu proses enkripsi/dekripsi
+ * Berguna untuk data kuantitatif "efisiensi" di laporan (Bab 3 Hasil dan Pembahasan)
  */
 export function benchmark(fn) {
   const start = performance.now();

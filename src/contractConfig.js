@@ -1,7 +1,7 @@
 // GANTI dengan alamat kontrak RMTEscrow yang sudah kamu deploy ke Sepolia
 export const CONTRACT_ADDRESS = "0xf1c81B2C2d06c58abd1b151Ea87E9DC543c17B0e";
 
-// Sepolia chain id (hex) — dipakai untuk cek/switch network di MetaMask
+// Sepolia chain id, dipakai untuk cek/switch network di MetaMask
 export const SEPOLIA_CHAIN_ID_HEX = "0xaa36a7"; // 11155111 dalam desimal
 
 export const CONTRACT_ABI = [

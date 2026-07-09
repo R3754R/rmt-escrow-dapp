@@ -38,7 +38,7 @@ export default function App() {
     encryptedCredential: "",
   });
 
-  const [rsaKeys, setRsaKeys] = useState(null); // {publicKeyPem, privateKeyPem} - milik pembeli, disimpan di memori saja
+  const [rsaKeys, setRsaKeys] = useState(null); // {publicKeyPem, privateKeyPem},  milik pembeli, disimpan di memori saja
   const [pastedPublicKey, setPastedPublicKey] = useState(""); // dipakai penjual, ditempel dari pembeli
   const [plaintextCredential, setPlaintextCredential] = useState("");
   const [pastedPrivateKey, setPastedPrivateKey] = useState(""); // dipakai pembeli untuk dekripsi
