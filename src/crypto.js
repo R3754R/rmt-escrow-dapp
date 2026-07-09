@@ -1,4 +1,3 @@
-import CryptoJS from "crypto-js";
 import forge from "node-forge";
 
 /**
