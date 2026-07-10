@@ -293,7 +293,7 @@ export default function App() {
                   <label>Kredensial Rahasia (password/link akun)</label>
                   <textarea
                     rows={3}
-                    placeholder="Contoh: akun:JuaraArena99 pass:R4hasia!23"
+                    placeholder="Contoh: id:Reysadr123 pass:REYSAdR!23"
                     value={plaintextCredential}
                     onChange={(e) => setPlaintextCredential(e.target.value)}
                   />
