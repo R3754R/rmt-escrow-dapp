@@ -1,4 +1,4 @@
-export const CONTRACT_ADDRESS = "0x14876cD816B632171EC6cCEeF070AcF162Af8C6C";
+export const CONTRACT_ADDRESS = "0x2a5B9310e7DC9e8Cc64be1E966168f6f871D43C4";
 
 // Sepolia chain id, dipakai untuk cek atau switch network di MetaMask
 export const SEPOLIA_CHAIN_ID_HEX = "0xaa36a7"; // 11155111 dalam desimal
